@@ -1,4 +1,6 @@
 name: teste-ci-cypress
+permissions:
+  contents: write
 on:
   push:
     branches: ["main"]
