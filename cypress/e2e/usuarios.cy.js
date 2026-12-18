@@ -100,13 +100,15 @@ describe('POST - Teste de API - Gestão de Usuários', () => {
 
 describe('PUT - Teste de API - Gestão de Usuários', () => {
     it('Deve atualizar um usuário com sucesso', () => {
+        let email = `fabio${Date.now()}@email.com`
+        cy.cadastrarUsuario('Fabio Silva', email, 'senha123').then(userId => {
         cy.api({
             method: 'PUT',
-            url: 'users/10',
+            url: 'users/' + userId,
             headers: { 'Authorization': token },
             body: {
                 name: "Fabio Araujo Alterado",
-                email: "fabio.novo.alterado@email.com",
+                email: email,
                 password: "novaSenha123alterada"
             }
         }).should(response => {
@@ -115,6 +117,7 @@ describe('PUT - Teste de API - Gestão de Usuários', () => {
         })
     });
 
+    })    
     it('Deve atualizar um usuário com sucesso - De forma dinâmica', () => {
         let email = `fabio${Date.now()}@email.com`
         cy.cadastrarUsuario('Fabio Silva', email, 'senha123').then(userId => {
